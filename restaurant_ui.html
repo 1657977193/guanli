@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>餐饮娱乐管理系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="welcome" id="welcomeScreen">
+    <div class="welcome-card">
+      <h1>餐饮娱乐管理系统</h1>
+      <p>轻松点餐 · 分类 · 会员信息</p>
+      <button class="btn primary-btn" onclick="showApp()">开始点餐</button>
+      <button class="btn secondary-btn" onclick="showReservationPage()">预约</button>
+      <button class="btn secondary-btn" onclick="showMemberRegisterPage()">会员注册</button>
+      <button class="btn secondary-btn" onclick="showManagementPage()">管理</button>
+      <button class="btn secondary-btn" onclick="showMyPage()">我的</button>
+    </div>
+  </section>
+
+  <section class="reservation-page" id="reservationScreen">
+    <div class="container reservation-container">
+      <div class="header">
+        <h2>预约</h2>
+        <div class="nav-btns">
+          <button onclick="showWelcomePage()">返回首页</button>
+        </div>
+      </div>
+
+      <div class="reservation-content">
+        <div class="reservation-card">
+          <div class="manager-row">
+            <label>几人用餐</label>
+            <input id="resPartySize" type="number" min="1" placeholder="人数" />
+          </div>
+          <div class="manager-row">
+            <label>预计到店时间</label>
+            <input id="resTime" type="datetime-local" />
+          </div>
+          <div class="manager-row">
+            <label>辣度偏好</label>
+            <select id="resSpice">
+              <option value="不加辣">不加辣</option>
+              <option value="微辣">微辣</option>
+              <option value="中辣">中辣</option>
+              <option value="爆辣">爆辣</option>
+            </select>
+          </div>
+          <div class="manager-row">
+            <label>其他偏好</label>
+            <div>
+              <label><input id="resOnion" type="checkbox" /> 葱</label>
+              <label><input id="resCilantro" type="checkbox" /> 香菜</label>
+              <label><input id="resGarlic" type="checkbox" /> 蒜</label>
+            </div>
+          </div>
+          <div class="manager-row">
+            <button class="small-btn" onclick="submitReservation()">提交预约</button>
+          </div>
+          <div id="reservationResult" style="margin-top:8px;color:green;font-weight:bold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="member-register-page" id="memberRegisterScreen">
+    <div class="container member-register-container">
+      <div class="header">
+        <h2>会员注册</h2>
+        <div class="nav-btns">
+          <button onclick="showWelcomePage()">返回首页</button>
+        </div>
+      </div>
+
+      <div class="reservation-content">
+        <div class="reservation-card">
+          <div class="manager-row">
+            <label>姓名</label>
+            <input id="memberNameInput" placeholder="请输入姓名" />
+          </div>
+          <div class="manager-row">
+            <label>性别</label>
+            <select id="memberGenderInput">
+              <option value="先生">先生</option>
+              <option value="女士">女士</option>
+            </select>
+          </div>
+          <div class="manager-row">
+            <label>生日</label>
+            <input id="memberBirthdayMonth" type="number" min="1" max="12" placeholder="月" />
+            <input id="memberBirthdayDay" type="number" min="1" max="31" placeholder="日" />
+          </div>
+          <div class="manager-row">
+            <label>手机号</label>
+            <input id="memberPhoneInput" placeholder="请输入手机号" />
+          </div>
+          <div class="manager-row">
+            <label>充值金额</label>
+            <div class="recharge-options">
+              <button type="button" class="recharge-btn" onclick="setMemberRecharge(200)">200元（送20）</button>
+              <button type="button" class="recharge-btn" onclick="setMemberRecharge(300)">300元（送50）</button>
+              <button type="button" class="recharge-btn" onclick="setMemberRecharge(500)">500元（送150）</button>
+            </div>
+          </div>
+          <div class="manager-row">
+            <button class="small-btn" onclick="registerMember()">注册会员</button>
+          </div>
+          <div id="memberRegisterResult" style="margin-top:8px;color:green;font-weight:bold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="appScreen">
+    <div class="container">
+      <div class="header">
+        <h2>餐饮娱乐管理系统</h2>
+        <div class="nav-btns">
+          <button onclick="showMemberRegisterPage()">会员注册</button>
+          <button onclick="showManagementPage()">管理</button>
+          <button onclick="showMyPage()">我的</button>
+          <button onclick="checkout()">结账</button>
+        </div>
+      </div>
+
+      <div class="main-layout">
+        <div class="feature-section">
+          <div class="feature-switcher">
+            <button type="button" class="feature-btn" data-section="menu">菜单</button>
+            <button type="button" class="feature-btn" data-section="entertainment">娱乐</button>
+            <button type="button" class="feature-btn" data-section="service">服务</button>
+          </div>
+
+          <div class="feature-content">
+            <div class="feature-placeholder" id="featurePlaceholder">欢迎使用</div>
+
+            <div class="menu-panel feature-panel" id="menuPanel">
+              <h3>菜单分类</h3>
+              <div class="category-bar" id="categoryBar"></div>
+              <div class="dish-grid" id="dishGrid"></div>
+            </div>
+
+            <div class="entertainment-panel feature-panel" id="entertainmentPanel">
+              <div class="service-header">
+                <h3>娱乐</h3>
+              </div>
+              <div class="entertainment-card">
+                <div class="manager-row entertainment-field-row">
+                  <label for="ktvRoomSelect">选择 KTV 包厢</label>
+                  <select id="ktvRoomSelect">
+                    <option value="标准包厢">标准包厢</option>
+                    <option value="豪华包厢">豪华包厢</option>
+                    <option value="VIP包厢">VIP包厢</option>
+                  </select>
+                </div>
+                <div class="manager-row entertainment-field-row">
+                  <label for="entertainmentDurationSelect">时长</label>
+                  <select id="entertainmentDurationSelect">
+                    <option value="1">1小时</option>
+                    <option value="2">2小时</option>
+                    <option value="3">3小时</option>
+                    <option value="4">4小时</option>
+                  </select>
+                </div>
+                <div class="manager-row entertainment-field-row">
+                  <label for="entertainmentRoomNumberInput">包厢号</label>
+                  <input id="entertainmentRoomNumberInput" placeholder="请输入包厢号" />
+                </div>
+                <div class="manager-row entertainment-switch-row">
+                  <label>
+                    <input id="karaokeSwitch" type="checkbox" /> 是否唱歌
+                  </label>
+                </div>
+                <div class="manager-row entertainment-duration-row">
+                  <button type="button" id="addEntertainmentDurationBtn" class="small-btn" onclick="confirmEntertainmentSelection()">确定</button>
+                  <span class="entertainment-hint" id="entertainmentSummary">请先点餐后再确认娱乐内容</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-panel feature-panel" id="servicePanel">
+              <div class="service-header">
+                <img class="service-icon" src="https://nos.netease.com/ysf/e1f7869211448ac782e9419a1c13d210.jpeg" alt="服务图标" />
+                <h3>服务</h3>
+              </div>
+              <div class="service-grid" id="serviceGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-panel">
+          <div class="table-row delivery-row">
+            <label>送餐方式</label>
+            <div class="delivery-options">
+              <label class="delivery-option">
+                <input type="radio" name="deliveryMode" value="包厢" checked /> 送到 KTV 包厢
+              </label>
+              <label class="delivery-option">
+                <input type="radio" name="deliveryMode" value="桌上" /> 送到桌上
+              </label>
+            </div>
+          </div>
+
+          <div class="table-row">
+            <label id="destinationLabel">包厢号码</label>
+            <input id="tableInput" placeholder="请输入包厢号码" />
+          </div>
+
+          <div class="order-list" id="orderList">
+            <p style="color:#888;">当前订单为空</p>
+          </div>
+
+          <div class="total-box" id="totalBox">合计：0.00 元</div>
+
+          <div class="checkout-card">
+            <h4>结账方式</h4>
+            <div class="checkout-mode-row">
+              <button class="checkout-mode-btn active" onclick="startCheckoutMode('member')">会员结账</button>
+              <button class="checkout-mode-btn" onclick="startCheckoutMode('guest')">非会员结账</button>
+            </div>
+            <div id="checkoutPanel" class="checkout-panel"></div>
+          </div>
+
+          <div class="member-info-card" id="memberInfoPanel"></div>
+          <button class="checkout-btn" onclick="submitCheckout()">立即结账</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="managementModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <button class="modal-close-btn" onclick="closeManagementPage()">×</button>
+      </div>
+      <h3>管理中心</h3>
+      <div class="manager-panel">
+        <h4>分类管理</h4>
+        <div class="manager-row">
+          <input id="categoryInput" placeholder="输入新的分类名" />
+          <button class="small-btn" onclick="addCategory()">新增</button>
+        </div>
+        <div id="categoryList"></div>
+      </div>
+
+      <div class="manager-panel">
+        <h4>菜品管理</h4>
+        <div class="manager-row">
+          <input id="dishNameInput" placeholder="菜品名称" />
+          <input id="dishPriceInput" placeholder="价格" />
+          <select id="dishCategorySelect">
+            <option value="主食">主食</option>
+            <option value="饮品">饮品</option>
+          </select>
+        </div>
+        <div class="manager-row image-upload-row">
+          <label class="upload-label">
+            文件上传
+            <input id="dishImageInput" type="file" accept="image/*" onchange="handleAddDishImage(event)" />
+          </label>
+          <div class="image-url-group">
+            <input id="dishImageUrlInput" placeholder="或直接粘贴图片 URL" />
+            <button class="small-btn" onclick="addDish()">新增</button>
+          </div>
+        </div>
+        <div class="manager-row">
+          <span id="dishImageName" class="image-note">未选择图片</span>
+        </div>
+        <div id="dishManageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="myModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <button class="modal-close-btn" onclick="closeMyPage()">×</button>
+      </div>
+      <h3>我的</h3>
+      <div class="member-pill">会员状态：已是会员</div>
+      <div class="info-card">
+        <p><strong>会员状态：</strong> <span id="memberStatusText">未注册</span></p>
+        <p><strong>用户名：</strong> <span id="memberNameText">未注册</span></p>
+        <p><strong>余额：</strong> <span id="memberPointsText">0.00</span></p>
+      </div>
+
+      <div class="manager-panel">
+        <h4>优惠券</h4>
+        <div id="couponList"></div>
+      </div>
+
+      <div class="manager-panel">
+        <h4>历史订单</h4>
+        <div id="historyOrderList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
